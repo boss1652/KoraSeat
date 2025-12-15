@@ -1,0 +1,668 @@
+/* ===== إعدادات عامة ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #0b1020;
+  color: #fff;
+}
+button,
+.btn,
+.primary-btn,
+.booking-actions button {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== الهيدر المشترك ===== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row-reverse;   /* القائمة يمين واللوقو يسار */
+  padding: 14px 40px;
+  background: linear-gradient(to bottom, #0b1020f2, #0b102080 60%, transparent);
+  border-bottom: 1px solid #1a2442;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+/* اللوقو */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo img {
+  height: 55px;
+}
+.logo .brand {
+  font-weight: 800;
+  font-size: 22px;
+}
+.logo .brand .y {
+  color: #ffd54f;
+}
+
+/* القوائم */
+.nav {
+  display: flex;
+  align-items: center;
+  order: 1;
+  margin: 0 !important;
+  gap: 20px;
+}
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-inline-start: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  transition: .25s;
+}
+.nav a:hover {
+  color: #ffd54f;
+}
+.nav a.active {
+  color: #ffd54f;
+  position: relative;
+}
+.nav a.active::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px 0;
+  margin: auto;
+  width: 52%;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd54f, #ffb300);
+  border-radius: 2px;
+}
+
+/* زر داخل القائمة (تسجيل الخروج بلون مختلف ممكن) */
+.nav a.logout {
+  color: #ff8080;
+}
+
+/* ===== الهيرو في الصفحة الرئيسية ===== */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* فيديو الخلفية */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.4);
+  box-shadow: inset 0 0 160px 60px rgba(0,0,0,1);
+}
+
+/* طبقة تغميق بسيطة فوق الفيديو */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,255,255,.07), transparent 55%),
+              linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,.9));
+}
+
+/* محتوى الهيرو */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  text-align: center;
+  padding: 20px;
+}
+.hero-content h1 {
+  font-size: 49px;          /* 🔥 خط أكبر */
+  font-weight: 900;         /* 🔥 سميك */
+  color: #ffffff;           /* 🔥 أبيض */
+  margin-bottom: 18px;
+  letter-spacing: 1px;      /* يعطي شكل فخم */
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #d4d9ea;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+/* زر رئيسي مشترك */
+.primary-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .3px;
+  color: #0b1020;
+  background: linear-gradient(90deg, #ffd54f, #ffb300, #ffd54f);
+  background-size: 200% 100%;
+  box-shadow: 0 10px 24px rgba(255,179,0,.25);
+  transition: background-position .4s ease, transform .08s ease, box-shadow .25s ease;
+}
+.primary-btn:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.5);
+}
+
+/* ===== قسم المميزات في الرئيسية ===== */
+.features {
+  padding: 20px 20px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+.features h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #ffd54f;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.feature-box {
+  background: #10172b;
+  border-radius: 18px;
+  padding: 22px 20px;
+  border: 1px solid #252c3f;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.feature-box h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #ffd54f;
+}
+.feature-box p {
+  font-size: 14px;
+  color: #d0d5e5;
+  line-height: 1.9;
+}
+
+
+
+/* ===== صفحة تسجيل الدخول ===== */
+.page {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+}
+
+.login-card {
+  width: min(92vw, 480px);
+  background: #0f1a33cc;
+  border: 1px solid #223053;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  padding: 28px 26px;
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+.login-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b1020;
+  background: linear-gradient(90deg, #ffd54f, #ffb300);
+  border-radius: 999px;
+}
+.login-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+  letter-spacing: .2px;
+}
+.login-sub {
+  color: #cfd5e3;
+  font-size: 14px;
+}
+
+/* الحقول */
+.form-group {
+  margin-top: 16px;
+}
+.label {
+  display: block;
+  color: #dfe6ff;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.input {
+  width: 100%;
+  background: #0b1328;
+  color: #fff;
+  border: 1px solid #202a47;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .25s, box-shadow .25s;
+}
+.input:focus {
+  border-color: #ffd54f;
+  box-shadow: 0 0 0 6px rgba(255,213,79,.08);
+}
+
+/* الزر في صفحة الدخول */
+.btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .2px;
+  color: #0b1020;
+  background: linear-gradient(90deg, #ffd54f, #ffb300, #ffd54f);
+  background-size: 200% 100%;
+  transition: transform .08s ease, box-shadow .25s ease, background-position .5s ease;
+}
+.btn:hover {
+  background-position: 100% 0;
+  box-shadow: 0 10px 24px rgba(255,179,0,.25);
+}
+
+/* الروابط الصغيرة تحت الفورم */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #cfd5e3;
+}
+.row a {
+  color: #ffd54f;
+  text-decoration: none;
+}
+.row a:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== صفحة المباريات (matches.php) ===== */
+h1 {
+  font-size: 35px;
+  color: #ffd54f;
+}
+.subtitle {
+  font-size: 20px;
+  color: #cccccc;
+  margin-bottom: 40px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.matches-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 20px 60px;
+}
+
+.match-card {
+  background: #10172b;
+  border: 1px solid #252c3f;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.match-image {
+  width: 100%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.match-image img {
+  max-width: 100%;
+  max-height: 230px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.match-info {
+  padding: 20px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.match-info h2 {
+  font-size: 20px;
+  color: #ffd54f;
+  margin-bottom: 10px;
+}
+.match-info p {
+  font-size: 15px;
+  color: #dddddd;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+/* ===== صفحة حجوزاتي (mybookings.php) ===== */
+.bookings-page {
+    
+  padding: 60px 20px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.bookings-page h1 {
+  font-size: 35px;
+  color: #ffd54f;
+  margin-bottom: 10px;
+}
+
+.bookings-page p {
+    font-size: 20px;
+  color: #cccccc;
+  margin-bottom: 30px;
+}
+
+/* أزرار الفلترة */
+.booking-filters {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #ffd54f;
+  background: transparent;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .2px;
+  color: #ffd54f;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(255,213,79,.15);
+  transition: background-position .4s ease, transform .08s ease, box-shadow .25s ease, color .25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: linear-gradient(90deg, #ffd54f, #ffb300, #ffd54f);
+  background-size: 200% 100%;
+  color: #0b1020;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(255,179,0,.28);
+  transform: translateY(-1px);
+}
+
+
+/* كروت الحجوزات */
+.bookings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.booking-card {
+  background: #10172b;
+  border-radius: 12px;
+  border: 1px solid #252c3f;
+  padding: 20px;
+  text-align: right;
+  position: relative;
+}
+
+.booking-card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #ffd54f;
+}
+
+.booking-meta {
+  font-size: 13px;
+  color: #dddddd;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+.booking-meta span {
+  display: block;
+}
+
+/* حالة الحجز */
+.booking-status {
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.status-paid {
+  background: rgba(76, 175, 80, 0.15);
+  color: #9be47c;
+  border: 1px solid #4caf50;
+}
+
+.status-pending {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffd54f;
+  border: 1px solid #ffc107;
+}
+
+/* الأزرار داخل كرت الحجز */
+.booking-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.booking-actions button {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-details {
+  background: #1f2937;
+  color: #ffffff;
+}
+.btn-details:hover {
+  background: #374151;
+}
+
+.btn-cancel {
+  background: #b91c1c;
+  color: #fff;
+}
+.btn-cancel:hover {
+  background: #dc2626;
+}
+
+/* ===== صفحة الحجز (reserve.php) ===== */
+.booking-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px auto;
+  max-width: 1300px;
+  align-items: flex-start;
+}
+
+/* الاستاد وخريطة المقاعد */
+.stadium {
+  flex: 2;
+  background: #10172b;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #252c3f;
+  overflow: auto;
+  height: 600px;
+  min-width: 700px;
+}
+
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(100, 10px);
+  gap: 2px;
+  justify-content: center;
+}
+
+.seat {
+  width: 10px;
+  height: 10px;
+  background-color: #1b2440;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: 0.1s;
+}
+.seat:hover {
+  background-color: #ffd54f;
+  transform: scale(1.2);
+}
+.seat.selected {
+  background-color: #ffb300;
+}
+.seat.booked {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+/* نموذج الحجز في صفحة الحجز */
+.booking-form {
+
+  flex: 1;
+  background: #10172b;
+  border-radius: 15px;
+  border: 1px solid #252c3f;
+  padding: 25px;
+  text-align: right;
+  min-width: 300px;
+}
+.booking-form h2 {
+  color: #ffd54f;
+  margin-bottom: 10px;
+  text-align: center;
+      font-size: 25px;
+
+}
+
+.notice {
+  font-size: 13px;
+  color: #cccccc;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* وسيلة إيضاح الألوان للمقاعد */
+.legend {
+  margin-top: 15px;
+  font-size: 14px;
+}
+.legend span {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 5px;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+.free { background: #1b2440; }
+.selected-color { background: #ffb300; }
+.booked-color { background: #555; }
+
+/* ===== استجابة بسيطة للجوال ===== */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 10px 16px;
+  }
+  .nav a {
+    font-size: 14px;
+    margin-inline-start: 4px;
+  }
+  .hero-content h1 {
+    font-size: 26px;
+  }
+  .stadium {
+    min-width: 100%;
+    height: 420px;
+  }
+  .booking-container {
+    padding: 0 12px;
+  }
+}
+
+/* تفاصيل المباريات – نسخة عامة في الستايل */
+.detail-row {
+    display: flex;
+    flex-direction: row-reverse;   /* الأيقونة يمين */
+    align-items: center;           /* محاذاة عمودية صحيحة */
+    justify-content: center;       /* يخلي (الأيقونة + النص) في النص */
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #dddddd;
+    text-align: center;            /* يخلي النص نفسه في الوسط */
+}
+
+.small-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;                /* يمنع تصغير الأيقونة */
+}
